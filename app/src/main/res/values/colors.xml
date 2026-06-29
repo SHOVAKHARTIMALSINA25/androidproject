@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backgrounds -->
+    <color name="dark_bg">#0F172A</color>
+    <color name="card_bg_dark">#1E293B</color>
+    <color name="search_bg">#334155</color>
+
+    <!-- Primaries -->
+    <color name="blue_primary">#3B82F6</color>
+    <color name="blue_secondary">#1D4ED8</color>
+
+    <!-- Text -->
+    <color name="text_white">#F8FAFC</color>
+    <color name="text_gray">#94A3B8</color>
+
+    <!-- Status -->
+    <color name="status_approved">#10B981</color>
+    <color name="status_approved_bg">#064E3B</color>
+    <color name="status_pending">#F59E0B</color>
+    <color name="status_pending_bg">#78350F</color>
+    <color name="status_rejected">#EF4444</color>
+    <color name="status_rejected_bg">#7F1D1D</color>
+
+    <!-- Legacy compatibility -->
+    <color name="white">#FFFFFF</color>
+</resources>
