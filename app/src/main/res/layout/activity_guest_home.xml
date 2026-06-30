@@ -10,7 +10,7 @@
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingBottom="70dp"
+        android:paddingBottom="90dp"
         android:clipToPadding="false">
 
         <LinearLayout
@@ -54,11 +54,14 @@
                 </LinearLayout>
 
                 <RelativeLayout
+                    android:id="@+id/btnNotification"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:background="@drawable/bg_search_dark">
+                    android:background="@drawable/bg_search_dark"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <ImageView
                         android:layout_width="24dp"
@@ -68,11 +71,13 @@
                         app:tint="@color/text_white" />
 
                     <View
+                        android:id="@+id/notificationBadge"
                         android:layout_width="8dp"
                         android:layout_height="8dp"
                         android:layout_alignParentEnd="true"
                         android:layout_margin="8dp"
-                        android:background="@drawable/bg_notification_badge" />
+                        android:background="@drawable/bg_notification_badge"
+                        android:visibility="gone" />
                 </RelativeLayout>
             </RelativeLayout>
 
@@ -385,14 +390,6 @@
     </androidx.core.widget.NestedScrollView>
 
     <!-- BOTTOM NAVIGATION -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_gravity="bottom"
-        android:background="@color/dark_bg"
-        app:itemIconTint="@color/blue_primary"
-        app:itemTextColor="@color/blue_primary"
-        app:menu="@menu/bottom_nav_menu" />
+    <include layout="@layout/layout_bottom_nav" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

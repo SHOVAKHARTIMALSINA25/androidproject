@@ -13,7 +13,8 @@
         android:id="@+id/ivCityIcon"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:src="@drawable/ic_launcher_foreground" />
+        android:src="@drawable/ic_city"
+        app:tint="@color/blue_primary" />
 
     <TextView
         android:id="@+id/tvCityName"

@@ -36,5 +36,17 @@ public class HostelDetailActivity extends AppCompatActivity {
             intent.putExtra("hostel", hostel);
             startActivity(intent);
         });
+
+        findViewById(R.id.btnChat).setOnClickListener(v -> {
+            Intent intent = new Intent(this, com.example.hostelcare.view.chat.ChatActivity.class);
+            intent.putExtra("hostelName", hostel.getName());
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnCall).setOnClickListener(v -> {
+            Intent intent = new Intent(android.content.Intent.ACTION_DIAL);
+            intent.setData(android.net.Uri.parse("tel:9800000000")); // Placeholder number
+            startActivity(intent);
+        });
     }
 }

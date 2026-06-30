@@ -6,6 +6,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.hostelcare.R;
+import com.example.hostelcare.util.NavigationHelper;
 
 public class ComplaintsActivity extends AppCompatActivity {
     @Override
@@ -17,13 +18,15 @@ public class ComplaintsActivity extends AppCompatActivity {
 
         Spinner spinner = findViewById(R.id.spinnerIssueType);
         String[] issues = {"Water Problem", "WiFi Issue", "Electricity/Power", "Food Quality", "Room Cleaning", "Noise Complaint", "Other"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, issues);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.spinner_item, issues);
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinner.setAdapter(adapter);
 
         findViewById(R.id.btnSubmitComplaint).setOnClickListener(v -> {
             Toast.makeText(this, "Complaint submitted successfully. We will look into it.", Toast.LENGTH_LONG).show();
             finish();
         });
+
+        NavigationHelper.setupBottomNav(this, R.id.nav_complaints);
     }
 }

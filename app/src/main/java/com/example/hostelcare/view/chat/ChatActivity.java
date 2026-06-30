@@ -5,6 +5,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.hostelcare.R;
+import com.example.hostelcare.util.NavigationHelper;
 
 public class ChatActivity extends AppCompatActivity {
 
@@ -23,5 +24,7 @@ public class ChatActivity extends AppCompatActivity {
                 etInput.setText("");
             }
         });
+
+        NavigationHelper.setupBottomNav(this, R.id.nav_chat);
     }
 }

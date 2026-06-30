@@ -70,6 +70,11 @@ public class HostelAdapter extends RecyclerView.Adapter<HostelAdapter.ViewHolder
         return hostels.size();
     }
 
+    public void updateList(List<Hostel> newList) {
+        this.hostels = newList;
+        notifyDataSetChanged();
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvLocation, tvRating, tvPrice, tvAvailable, tvTag, tvGender;
         TextView tvPower, tvWater, tvWifi, btnDetails;

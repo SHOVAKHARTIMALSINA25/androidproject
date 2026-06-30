@@ -11,9 +11,11 @@ import com.example.hostelcare.R;
 import com.example.hostelcare.model.Booking;
 import com.example.hostelcare.model.City;
 import com.example.hostelcare.model.Hostel;
+import com.example.hostelcare.util.NavigationHelper;
 import com.example.hostelcare.view.adapter.BookingAdapter;
 import com.example.hostelcare.view.adapter.CityAdapter;
 import com.example.hostelcare.view.adapter.HostelAdapter;
+import com.google.android.material.snackbar.Snackbar;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,33 +66,25 @@ public class GuestHomeActivity extends AppCompatActivity {
         findViewById(R.id.btnSeeAllTopHostels).setOnClickListener(v -> {
             startActivity(new Intent(this, HostelListActivity.class));
         });
+
+        findViewById(R.id.btnNotification).setOnClickListener(v -> {
+            showDummyNotification();
+        });
+    }
+
+    private void showDummyNotification() {
+        View badge = findViewById(R.id.notificationBadge);
+        badge.setVisibility(View.VISIBLE);
+        
+        Snackbar.make(findViewById(R.id.nestedScrollView),
+            "📢 New Notice: Morning water tanker arriving at 7:30 AM",
+            Snackbar.LENGTH_LONG)
+            .setAction("OK", v -> badge.setVisibility(View.GONE))
+            .show();
     }
 
     private void setupBottomNav() {
-        com.google.android.material.bottomnavigation.BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.setSelectedItemId(R.id.nav_home);
-        bottomNav.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_home) {
-                return true;
-            } else if (itemId == R.id.nav_search) {
-                startActivity(new Intent(this, HostelListActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_chat) {
-                startActivity(new Intent(this, com.example.hostelcare.view.chat.ChatActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_bookings) {
-                // Scroll to bookings
-                androidx.core.widget.NestedScrollView scrollView = findViewById(R.id.nestedScrollView);
-                View targetView = findViewById(R.id.rvBookings);
-                scrollView.smoothScrollTo(0, targetView.getTop() - 100);
-                return true;
-            } else if (itemId == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileActivity.class));
-                return true;
-            }
-            return false;
-        });
+        NavigationHelper.setupBottomNav(this, R.id.nav_home);
     }
 
     private void setupTopHostels() {
@@ -116,14 +110,14 @@ public class GuestHomeActivity extends AppCompatActivity {
     private void setupCities() {
         RecyclerView rv = findViewById(R.id.rvCities);
         List<City> cities = new ArrayList<>();
-        cities.add(new City("Kathmandu", 68, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Pokhara", 39, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Lalitpur", 45, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Bhaktapur", 12, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Biratnagar", 14, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Butwal", 11, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Chitwan", 18, android.R.drawable.ic_menu_myplaces));
-        cities.add(new City("Dharan", 9, android.R.drawable.ic_menu_myplaces));
+        cities.add(new City("Kathmandu", 68, R.drawable.ic_city));
+        cities.add(new City("Pokhara", 39, R.drawable.ic_city));
+        cities.add(new City("Lalitpur", 45, R.drawable.ic_city));
+        cities.add(new City("Bhaktapur", 12, R.drawable.ic_city));
+        cities.add(new City("Biratnagar", 14, R.drawable.ic_city));
+        cities.add(new City("Butwal", 11, R.drawable.ic_city));
+        cities.add(new City("Chitwan", 18, R.drawable.ic_city));
+        cities.add(new City("Dharan", 9, R.drawable.ic_city));
 
         rv.setLayoutManager(new GridLayoutManager(this, 4));
         rv.setAdapter(new CityAdapter(cities, city -> {
