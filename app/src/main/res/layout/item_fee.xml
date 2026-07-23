@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/CardViewStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:rippleColor="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/iv_avatar_fee"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@color/primary"
+                android:src="@android:drawable/ic_menu_myplaces"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/tv_name_fee"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@id/iv_avatar_fee"
+                android:text="Anita Shrestha"
+                android:textColor="@color/text_on_dark"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_room_date_fee"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_name_fee"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@id/iv_avatar_fee"
+                android:text="Room 101 - June 2024"
+                android:textColor="@color/text_on_dark_secondary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tv_fee_status_tag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:background="@color/success_surface"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="● Paid"
+                android:textColor="@color/success"
+                android:textSize="10sp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/tv_amount_fee"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NPR 14,000"
+                android:textColor="@color/accent"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_payment_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_amount_fee"
+                android:layout_marginTop="4dp"
+                android:text="Paid June 5 via eSewa"
+                android:textColor="@color/success"
+                android:textSize="10sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_mark_paid"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:padding="0dp"
+                android:text="Mark Paid"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:textSize="10sp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

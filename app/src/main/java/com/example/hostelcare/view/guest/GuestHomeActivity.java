@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.hostelcare.R;
-import com.example.hostelcare.model.Booking;
 import com.example.hostelcare.model.City;
 import com.example.hostelcare.model.Hostel;
 import com.example.hostelcare.util.NavigationHelper;
@@ -16,15 +15,33 @@ import com.example.hostelcare.view.adapter.BookingAdapter;
 import com.example.hostelcare.view.adapter.CityAdapter;
 import com.example.hostelcare.view.adapter.HostelAdapter;
 import com.google.android.material.snackbar.Snackbar;
+import com.example.hostelcare.util.SessionManager;
+import androidx.lifecycle.ViewModelProvider;
+import com.example.hostelcare.viewmodel.GuestViewModel;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GuestHomeActivity extends AppCompatActivity {
 
+    private GuestViewModel guestViewModel;
+    private SessionManager sessionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        sessionManager = new SessionManager(this);
+        if (!sessionManager.isLoggedIn() || !"guest".equalsIgnoreCase(sessionManager.getUserRole())) {
+            Intent intent = new Intent(this, com.example.hostelcare.view.LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_guest_home);
+
+        guestViewModel = new ViewModelProvider(this).get(GuestViewModel.class);
 
         setupClickListeners();
         setupBottomNav();
@@ -89,22 +106,17 @@ public class GuestHomeActivity extends AppCompatActivity {
 
     private void setupTopHostels() {
         RecyclerView rv = findViewById(R.id.rvTopHostels);
-        List<Hostel> hostels = new ArrayList<>();
-        hostels.add(new Hostel("New Shantikunja", "Pokhara", 4.8, 652, 14000, 3, "Top Rated", 
-                "Mixed", true, "24/7 Backup", "Tanker Backup", "100 Mbps", "Luxurious hostel in Pokhara."));
-        hostels.add(new Hostel("Kopundole Villa", "Lalitpur", 4.9, 87, 18000, 2, "Premium", 
-                "Girls", true, "Generator", "Municipal", "50 Mbps", "Quiet and peaceful stay."));
-        hostels.add(new Hostel("Kalanki Boys Hostel", "Kathmandu", 4.5, 120, 12000, 5, "Value", 
-                "Boys", true, "Solar", "Tanker", "60 Mbps", "Affordable stay for students."));
-        hostels.add(new Hostel("Bagbazar Heights", "Kathmandu", 4.7, 210, 16000, 1, "Popular", 
-                "Mixed", true, "Full Backup", "Boring + Tanker", "150 Mbps", "Centrally located."));
-
         rv.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        rv.setAdapter(new HostelAdapter(hostels, hostel -> {
-            Intent intent = new Intent(this, HostelDetailActivity.class);
-            intent.putExtra("hostel", hostel);
-            startActivity(intent);
-        }));
+        
+        guestViewModel.getTopHostels().observe(this, hostels -> {
+            if (hostels != null) {
+                rv.setAdapter(new HostelAdapter(hostels, hostel -> {
+                    Intent intent = new Intent(this, HostelDetailActivity.class);
+                    intent.putExtra("hostel", hostel);
+                    startActivity(intent);
+                }));
+            }
+        });
     }
 
     private void setupCities() {
@@ -129,12 +141,15 @@ public class GuestHomeActivity extends AppCompatActivity {
 
     private void setupBookings() {
         RecyclerView rv = findViewById(R.id.rvBookings);
-        List<Booking> bookings = new ArrayList<>();
-        bookings.add(new Booking("Lakeside Comfort", "Pokhara", "Approved", "2024-05-24", 11000, "Paid via eSewa"));
-        bookings.add(new Booking("Kopundole Villa", "Lalitpur", "Pending", "2024-06-01", 18000, "Waiting for confirmation"));
-        bookings.add(new Booking("Bagbazar Heights", "Kathmandu", "Rejected", "2024-04-10", 16000, "Hostel is full"));
-
         rv.setLayoutManager(new LinearLayoutManager(this));
-        rv.setAdapter(new BookingAdapter(bookings));
+        
+        String token = sessionManager.getAuthToken();
+        if (token != null) {
+            guestViewModel.getBookings(token).observe(this, bookings -> {
+                if (bookings != null) {
+                    rv.setAdapter(new BookingAdapter(bookings));
+                }
+            });
+        }
     }
 }

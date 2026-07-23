@@ -1,3 +1,56 @@
 <resources>
     <string name="app_name">HostelCare</string>
+    <string name="title_profile">Profile</string>
+    <string name="hostel_image_desc">Hostel Image</string>
+    <string name="edit_icon_desc">Edit Icon</string>
+    <string name="hostel_name">Hostel Name</string>
+    <string name="default_hostel_name">Kopundole Premium Girls Hostel</string>
+    <string name="hostel_location">Location</string>
+    <string name="default_hostel_location">Kopundole, Lalitpur</string>
+    <string name="hostel_email">Email</string>
+    <string name="default_hostel_email">contact@kopundolegirls.com</string>
+    <string name="hostel_phone">Phone</string>
+    <string name="default_hostel_phone">+977-9800000000</string>
+    <string name="logout">Logout</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_residents">Residents</string>
+    <string name="title_chat">Chat</string>
+
+    <!-- Booking Status -->
+    <string name="status_approved">Approved</string>
+    <string name="status_rejected">Rejected</string>
+    <string name="status_pending">Pending</string>
+    <string name="msg_hostel_full">⚠ Hostel Full</string>
+
+    <!-- Booking Actions -->
+    <string name="action_accept">Accept</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_check_in">Check In</string>
+    <string name="action_check_out">Check Out</string>
+    <string name="action_lodge_complaint">Lodge Complaint</string>
+
+    <!-- Booking Details -->
+    <string name="currency_npr">NPR </string>
+    <string name="per_month">/mo</string>
+
+    <!-- Placeholders for design -->
+    <string name="placeholder_hostel_name">Hostel Name</string>
+    <string name="placeholder_location">📍 Location</string>
+    <string name="placeholder_date">📅 Date</string>
+    <string name="placeholder_price">0,000</string>
+
+    <!-- Add Room Dialog -->
+    <string name="title_add_room">Add New Room</string>
+    <string name="hint_room_number">Room Number (e.g. 101)</string>
+    <string name="hint_room_name">Room Name (Optional)</string>
+    <string name="hint_room_type">Room Type</string>
+    <string name="hint_capacity">Total Capacity (Beds)</string>
+    <string name="hint_price">Price</string>
+    <string name="hint_pricing_type">Pricing Type</string>
+    <string name="label_bathroom">Attached Bathroom</string>
+    <string name="label_ac">AC Room</string>
+    <string name="hint_furniture">Furniture (Comma separated)</string>
+    <string name="hint_description">Description</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save_room">Save Room</string>
 </resources>

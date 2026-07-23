@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_item_selectable"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="16dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/iv_avatar_msg"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@color/primary"
+        android:src="@android:drawable/ic_menu_myplaces"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/tv_name_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_toEndOf="@id/iv_avatar_msg"
+        android:text="Bikash Karki"
+        android:textColor="@color/text_on_dark"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_time_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:text="10:46 AM"
+        android:textColor="@color/text_on_dark_secondary"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tv_preview_msg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_name_msg"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@id/iv_avatar_msg"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Water issue still not resolved in room 103!"
+        android:textColor="@color/text_on_dark_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tv_room_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_preview_msg"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@id/iv_avatar_msg"
+        android:text="Room 103"
+        android:textColor="@color/text_on_dark_secondary"
+        android:alpha="0.7"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tv_unread_count"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_alignParentEnd="true"
+        android:layout_below="@id/tv_time_msg"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_notification_badge"
+        android:backgroundTint="@color/primary"
+        android:gravity="center"
+        android:text="3"
+        android:textColor="@color/white"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/tv_room_msg"
+        android:layout_marginTop="16dp"
+        android:background="@color/divider" />
+
+</RelativeLayout>
